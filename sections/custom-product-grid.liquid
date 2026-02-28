@@ -1,0 +1,215 @@
+<section class="luxury-grid">
+  <div class="luxury-container">
+
+    <!-- LEFT TEXT BLOCK -->
+    <div class="grid-text">
+      <h2>Add precious metal, and <br> feel the confidence</h2>
+      <p>
+        It's time to level up – this is your call to add quality to your daily life,
+        and become the best version of yourself.
+      </p>
+      <a href="/collections/all" class="text-link">
+        Experience my most popular pieces
+      </a>
+    </div>
+
+    <!-- PRODUCTS -->
+    {% for product in collections.all.products limit: 7 %}
+    <div class="product-card">
+
+      <a href="{{ product.url }}" class="card-link">
+
+        <!-- IMAGE -->
+        <div class="image-wrapper">
+
+          {% if product.images.size > 1 %}
+            <img 
+              src="{{ product.images[0] | image_url: width: 900 }}" 
+              class="product-image primary"
+              alt="{{ product.title }}"
+            >
+
+            <img 
+              src="{{ product.images[1] | image_url: width: 900 }}" 
+              class="product-image secondary"
+              alt="{{ product.title }}"
+            >
+          {% else %}
+            <img 
+              src="{{ product.featured_image | image_url: width: 900 }}" 
+              class="product-image primary"
+              alt="{{ product.title }}"
+            >
+          {% endif %}
+
+        </div>
+
+        <!-- INFO CARD -->
+        <div class="product-info-card">
+          <h3>{{ product.title }}</h3>
+          <p class="price">{{ product.price | money }}</p>
+
+          <div class="card-actions">
+            <span class="go-text">GO TO PIECE</span>
+            <span class="star-icon">☆</span>
+          </div>
+        </div>
+
+      </a>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+<style>
+
+/* MAIN SECTION */
+.luxury-grid {
+  padding: 80px 60px;
+}
+
+.luxury-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* LEFT TEXT BLOCK */
+.grid-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid-text h2 {
+  color: #4CAF50;
+  font-size: 26px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.grid-text p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.text-link {
+  font-size: 14px;
+  text-decoration: none;
+  color: #000;
+  border-bottom: 1px solid #000;
+  width: fit-content;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  transition: 0.3s ease;
+}
+
+.card-link {
+  text-decoration: none;
+  color: #000;
+  display: block;
+}
+
+/* IMAGE AREA */
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+  aspect-ratio: 4/5;
+}
+
+.product-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.product-image.secondary {
+  opacity: 0;
+}
+
+.product-card:hover .secondary {
+  opacity: 1;
+}
+
+.product-card:hover .primary {
+  opacity: 0;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* INFO CARD (BOTTOM GREY BOX) */
+.product-info-card {
+  background: #f3f3f3;
+  padding: 18px;
+}
+
+.product-info-card h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.price {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* ACTIONS ROW */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.go-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.star-icon {
+  font-size: 18px;
+  transition: 0.2s ease;
+}
+
+.star-icon:hover {
+  transform: scale(1.2);
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .luxury-container {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px){
+  .luxury-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Luxury Product Grid",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Luxury Product Grid"
+    }
+  ]
+}
+{% endschema %}

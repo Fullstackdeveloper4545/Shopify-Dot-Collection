@@ -1,0 +1,55 @@
+{% schema %}
+{
+  "name": "Minimal Brand Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand Text",
+      "default": "CAMILLE BRINCH"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimal Brand Header"
+    }
+  ]
+}
+{% endschema %}
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+<section class="minimal-brand-section">
+  <div class="minimal-brand-text">
+    {{ section.settings.brand_text }}
+  </div>
+</section>
+
+<style>
+.minimal-brand-section {
+  background: #dcdcdc; /* light grey */
+  padding: 120px 0;
+  text-align: center;
+}
+
+.minimal-brand-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .minimal-brand-section {
+    padding: 80px 0;
+  }
+
+  .minimal-brand-text {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+}
+</style>

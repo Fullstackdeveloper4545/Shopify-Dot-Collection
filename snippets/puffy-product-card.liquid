@@ -1,0 +1,42 @@
+<div class="puffy-card">
+  <a href="{{ product.url }}">
+
+    <div class="puffy-image-wrapper">
+
+      {% if product.compare_at_price > product.price %}
+        <span class="sale-badge">
+          Now or Never | {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%
+        </span>
+      {% endif %}
+
+      <!-- Main Image -->
+      <img
+        src="{{ product.featured_image | image_url: width: 800 }}"
+        alt="{{ product.title }}"
+      >
+
+      <!-- Hover Image -->
+      {% if product.images.size > 1 %}
+        <img
+          class="hover-img"
+          src="{{ product.images[1] | image_url: width: 800 }}"
+          alt="{{ product.title }}"
+        >
+      {% endif %}
+    </div>
+
+    <div class="puffy-info">
+      <h3>{{ product.title }}</h3>
+
+      <div class="price-wrapper">
+        <span class="price">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="compare">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      <span class="go-piece">GO TO PIECE</span>
+    </div>
+
+  </a>
+</div>

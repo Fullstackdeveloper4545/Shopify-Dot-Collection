@@ -1,0 +1,162 @@
+<section class="blob-section">
+
+  <div class="blob-container">
+
+    <!-- LEFT IMAGE -->
+<div class="blob-image-wrapper">
+  <img 
+    src="{{ 'environment.jpg' | asset_url }}" 
+    width="1000" 
+    height="1000"
+    alt="Environment"
+    class="blob-img"
+  >
+</div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="blob-content">
+      <h2>{{ section.settings.heading }}</h2>
+
+      <p>{{ section.settings.text }}</p>
+
+      <a href="{{ section.settings.button_link }}" class="blob-btn">
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.blob-section {
+  padding: 120px 60px;
+  background: #f8f8f8;
+}
+
+/* CONTAINER */
+.blob-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* SAFE BLOB USING BORDER RADIUS (100% WORKING) */
+.blob-image-wrapper {
+  width: 520px;
+  height: 520px;
+  overflow: hidden;
+  position: relative;
+
+  border-radius: 60% 40% 50% 70% / 60% 60% 40% 50%;
+}
+
+.blob-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* RIGHT CONTENT */
+.blob-content {
+  max-width: 500px;
+}
+
+.blob-content h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #4CAF50;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.blob-content p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.blob-btn {
+  display: inline-block;
+  padding: 14px 35px;
+  background: #4CAF50;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.blob-btn:hover {
+  background: #3d8c41;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .blob-container {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .blob-image-wrapper {
+    width: 350px;
+    height: 350px;
+  }
+
+  .blob-content {
+    text-align: center;
+  }
+
+  .blob-content h2 {
+    font-size: 36px;
+  }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Blob Feature Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Upload Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "CALLING ALL BESTIES"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description Text",
+      "default": "Because late-night talks, inside jokes, and forever BFF vibes deserve jewellery that’s just as iconic as your friendship <3"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Experience Sparkly"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blob Feature Section"
+    }
+  ]
+}
+{% endschema %}

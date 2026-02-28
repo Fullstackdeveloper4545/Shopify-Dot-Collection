@@ -1,0 +1,135 @@
+{% schema %}
+{
+  "name": "Custom Green Footer",
+  "presets": [
+    {
+      "name": "Custom Green Footer"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="custom-green-footer">
+  <div class="footer-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="footer-col footer-contact">
+      <p class="small-text">Need help?</p>
+      <h2 class="phone">+45 80 70 54 45</h2>
+
+      <div class="hours">
+        <p>Monday: 09:00 – 11:30 (CEST)</p>
+        <p>Tuesday: 09:00 – 11:30 (CEST)</p>
+        <p>Wednesday: 09:00 – 11:30 (CEST)</p>
+        <p>Thursday: 09:00 – 11:30 (CEST)</p>
+        <p>Friday: 09:00 – 11:30 (CEST)</p>
+        <p>Saturday: Closed</p>
+        <p>Sunday: Closed</p>
+        <br>
+        <p>Public Holidays: Closed</p>
+        <p>Lunch Break: 11:30–12:30 (CEST)</p>
+      </div>
+
+      <p class="email">care@camillebrinch.com</p>
+    </div>
+
+    <!-- MIDDLE COLUMN -->
+    <div class="footer-col">
+      <h4>MY JEWELLERY</h4>
+      <ul>
+        <li><a href="#">Rings</a></li>
+        <li><a href="#">Earrings</a></li>
+        <li><a href="#">Bracelets</a></li>
+        <li><a href="#">Necklaces</a></li>
+        <li><a href="#">Chokers</a></li>
+        <li><a href="#">All of my jewellery</a></li>
+      </ul>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="footer-col">
+      <h4>USEFUL LINKS</h4>
+      <ul>
+        <li><a href="#">Frequently Asked Questions</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Return</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="#">Jewellery Care</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.custom-green-footer {
+  background: #5aa546; /* Exact green tone */
+  color: #ffffff;
+  padding: 80px 0;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 80px;
+  padding: 0 40px;
+}
+
+/* Left column */
+.footer-contact .small-text {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.footer-contact .phone {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hours p {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.email {
+  margin-top: 40px;
+  font-size: 18px;
+}
+
+/* Middle + Right columns */
+.footer-col h4 {
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+</style>
